@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta 
+        name="viewport" 
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    >
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta 
+        name="description" 
+        content="Plataforma completa de acompanhamento de rotina, dieta e hidratação focada no emagrecimento saudável e sustentável."
+    >
+    <meta name="theme-color" content="#27ae60">
+    <title>JGSJ Pro | Plataforma de Gestão de Rotina</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link 
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" 
+        rel="stylesheet"
+    >
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body class="light-theme" id="app-body">
+
+    <svg 
+        aria-hidden="true" 
+        style="position: absolute; width: 0; height: 0; overflow: hidden;" 
+        version="1.1" 
+        xmlns="http://www.w3.org/2000/svg" 
+        xmlns:xlink="http://www.w3.org/1999/xlink"
+    >
+        <defs>
+            <symbol id="icon-menu" viewBox="0 0 24 24">
+                <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" fill="currentColor"></path>
+            </symbol>
+            <symbol id="icon-dashboard" viewBox="0 0 24 24">
+                <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" fill="currentColor"></path>
+            </symbol>
+            <symbol id="icon-restaurant" viewBox="0 0 24 24">
+                <path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z" fill="currentColor"></path>
+            </symbol>
+            <symbol id="icon-water" viewBox="0 0 24 24">
+                <path d="M12 2c-5.33 4.55-8 8.48-8 11.8 0 4.98 3.8 8.2 8 8.2s8-3.22 8-8.2c0-3.32-2.67-7.25-8-11.8zM7.83 14c.37 0 .67.26.74.62 1.41 4.36 5.22 5.09 5.38 5.12.38.06.63.43.56.81-.06.35-.36.61-.7.61-.04 0-.08 0-.11-.01-.32-.05-4.66-.88-6.42-6.31-.11-.38.11-.78.5-.89.02-.01.04-.01.05-.01z" fill="currentColor"></path>
+            </symbol>
+            <symbol id="icon-cart" viewBox="0 0 24 24">
+                <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" fill="currentColor"></path>
+            </symbol>
+            <symbol id="icon-scale" viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm4.59-12.42L10 14.17l-2.59-2.58L6 13l4 4 8-8z" fill="currentColor"></path>
+            </symbol>
+            <symbol id="icon-settings" viewBox="0 0 24 24">
+                <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .43-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" fill="currentColor"></path>
+            </symbol>
+            <symbol id="icon-coffee" viewBox="0 0 24 24">
+                <path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.9 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z" fill="currentColor"></path>
+            </symbol>
+            <symbol id="icon-dinner" viewBox="0 0 24 24">
+                <path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z" fill="currentColor"></path>
+            </symbol>
+            <symbol id="icon-apple" viewBox="0 0 24 24">
+                <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-10v5h2v-5h3l-4-5-4 5h3z" fill="currentColor"></path>
+            </symbol>
+            <symbol id="icon-close" viewBox="0 0 24 24">
+                <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" fill="currentColor"></path>
+            </symbol>
+            <symbol id="icon-moon" viewBox="0 0 24 24">
+                <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4C12.92 3.04 12.46 3 12 3z" fill="currentColor"></path>
+            </symbol>
+            <symbol id="icon-sun" viewBox="0 0 24 24">
+                 <path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.79-1.41-1.41-1.79 1.79z" fill="currentColor"></path>
+            </symbol>
+        </defs>
+    </svg>
+
+    <div class="app-container">
+        
+        <aside 
+            class="sidebar" 
+            id="app-sidebar" 
+            aria-label="Menu de Navegação Principal"
+        >
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <svg class="icon"><use xlink:href="#icon-scale"></use></svg>
+                    </div>
+                    <h1 class="brand-title">JGSJ Pro</h1>
+                </div>
+                <button 
+                    class="btn-close-sidebar" 
+                    onclick="toggleSidebar()" 
+                    aria-label="Fechar menu"
+                >
+                    <svg class="icon"><use xlink:href="#icon-close"></use></svg>
+                </button>
+            </div>
+
+            <div class="user-profile">
+                <div class="avatar-container">
+                    <img 
+                        src="https://ui-avatars.com/api/?name=Projeto+Emagrecimento&background=2c3e50&color=fff&size=64" 
+                        alt="Foto do perfil do usuário" 
+                        class="avatar-image"
+                    >
+                    <div class="status-indicator online"></div>
+                </div>
+                <div class="user-details">
+                    <h2 class="user-name">Foco nos 108kg⬇</h2>
+                    <p class="user-meta">1.95m | Meta: 90kg</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav" role="navigation">
+                <p class="nav-heading">MENU PRINCIPAL</p>
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <button 
+                            class="nav-button active" 
+                            data-target="dashboard" 
+                            onclick="navigate('dashboard')" 
+                            aria-current="page"
+                        >
+                            <svg class="icon"><use xlink:href="#icon-dashboard"></use></svg>
+                            <span>Visão Geral</span>
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button 
+                            class="nav-button" 
+                            data-target="diet" 
+                            onclick="navigate('diet')"
+                        >
+                            <svg class="icon"><use xlink:href="#icon-restaurant"></use></svg>
+                            <span>Cardápio & Dieta</span>
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button 
+                            class="nav-button" 
+                            data-target="water" 
+                            onclick="navigate('water')"
+                        >
+                            <svg class="icon"><use xlink:href="#icon-water"></use></svg>
+                            <span>Hidratação</span>
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button 
+                            class="nav-button" 
+                            data-target="grocery" 
+                            onclick="navigate('grocery')"
+                        >
+                            <svg class="icon"><use xlink:href="#icon-cart"></use></svg>
+                            <span>Lista de Compras</span>
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button 
+                            class="nav-button" 
+                            data-target="weight" 
+                            onclick="navigate('weight')"
+                        >
+                            <svg class="icon"><use xlink:href="#icon-scale"></use></svg>
+                            <span>Histórico de Peso</span>
+                        </button>
+                    </li>
+                </ul>
+
+                <p class="nav-heading" style="margin-top: 2rem;">SISTEMA</p>
+                <ul class="nav-list">
+                    <li class="nav-item">
+                        <button 
+                            class="nav-button" 
+                            onclick="openModal('settings-modal')"
+                        >
+                            <svg class="icon"><use xlink:href="#icon-settings"></use></svg>
+                            <span>Configurações</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Desenvolvido com foco e disciplina.</p>
+                <p>Versão 1.0.0 Pro</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="app-header">
+                <div class="header-left">
+                    <button 
+                        class="btn-menu-toggle" 
+                        onclick="toggleSidebar()" 
+                        aria-label="Abrir menu lateral"
+                    >
+                        <svg class="icon"><use xlink:href="#icon-menu"></use></svg>
+                    </button>
+                    <h2 class="current-view-title" id="header-title">Visão Geral</h2>
+                </div>
+                
+                <div class="header-right">
+                    <div class="global-progress" aria-label="Progresso diário geral">
+                        <div class="progress-text">
+                            <span class="progress-label">Progresso Hoje</span>
+                            <strong class="progress-percentage" id="global-percent">0%</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="global-fill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <button 
+                        class="btn-theme-toggle" 
+                        id="theme-btn" 
+                        onclick="toggleAppTheme()" 
+                        aria-label="Alternar tema claro/escuro" 
+                        title="Modo Escuro"
+                    >
+                        <svg class="icon"><use xlink:href="#icon-moon"></use></svg>
+                    </button>
+                </div>
+            </header>
+
+            <div class="view-container">
+
+                <section id="view-dashboard" class="app-view active">
+                    <div class="welcome-card">
+                        <div class="welcome-content">
+                            <h2 class="welcome-title">Bom dia, Gigante! 🚀</h2>
+                            <p class="welcome-text">Você tem 1.95m e um objetivo claro. A constância de hoje é o resultado de amanhã. Mantenha a disciplina no pão com ovo e na hidratação pesada!</p>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card card-water">
+                            <div class="stat-icon-wrapper">
+                                <svg class="icon"><use xlink:href="#icon-water"></use></svg>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Hidratação</h3>
+                                <p class="stat-value" id="dash-water">0 / 3.5 Litros</p>
+                                <span class="stat-desc">Faltam 14 copos</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card card-food">
+                            <div class="stat-icon-wrapper">
+                                <svg class="icon"><use xlink:href="#icon-restaurant"></use></svg>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Refeições</h3>
+                                <p class="stat-value" id="dash-food">0 / 4 Feitas</p>
+                                <span class="stat-desc">Mantenha o foco</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card card-weight">
+                            <div class="stat-icon-wrapper">
+                                <svg class="icon"><use xlink:href="#icon-scale"></use></svg>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Último Peso</h3>
+                                <p class="stat-value" id="dash-weight">108.0 kg</p>
+                                <span class="stat-desc">Rumo aos 90 kg</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>
+                                <svg class="icon-small"><use xlink:href="#icon-coffee"></use></svg> 
+                                Dica da Rotina IA
+                            </h3>
+                        </div>
+                        <div class="panel-body">
+                            <p><strong>Cuidado com o Almoço:</strong> O Feijão Mulatino e o Bode Guisado são excelentes fontes de nutrientes, mas evite misturar Arroz, Macarrão e Farofa no mesmo prato. Escolha apenas um carboidrato por vez para ajudar a destravar o emagrecimento!</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="view-diet" class="app-view">
+                    
+                    <div class="day-tabs-container">
+                        <div class="day-tabs-scroll">
+                            <button class="day-tab active" onclick="showDay('seg')">
+                                <span class="day-short">Seg</span>
+                                <span class="day-long">Segunda-feira</span>
+                            </button>
+                            <button class="day-tab" onclick="showDay('ter')">
+                                <span class="day-short">Ter</span>
+                                <span class="day-long">Terça-feira</span>
+                            </button>
+                            <button class="day-tab" onclick="showDay('qua')">
+                                <span class="day-short">Qua</span>
+                                <span class="day-long">Quarta-feira</span>
+                            </button>
+                            <button class="day-tab" onclick="showDay('qui')">
+                                <span class="day-short">Qui</span>
+                                <span class="day-long">Quinta-feira</span>
+                            </button>
+                            <button class="day-tab" onclick="showDay('sex')">
+                                <span class="day-short">Sex</span>
+                                <span class="day-long">Sexta-feira</span>
+                            </button>
+                            <button class="day-tab" onclick="showDay('sab')">
+                                <span class="day-short">Sáb</span>
+                                <span class="day-long">Sábado</span>
+                            </button>
+                            <button class="day-tab" onclick="showDay('dom')">
+                                <span class="day-short">Dom</span>
+                                <span class="day-long">Domingo</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="diet-panels-container">
+                        
+                        <div id="day-seg" class="day-panel active">
+                            <div class="meal-timeline">
+                                <div class="meal-card card">
+                                    <div class="meal-header">
+                                        <span class="material-icons">coffee</span>
+                                        <h3>Café da Manhã</h3>
+                                        <span class="meal-time">07:00 - 09:00</span>
+                                    </div>
+                                    <div class="food-checklist">
+                                        <label class="check-container" for="seg-c1">
+                                            <input type="checkbox" id="seg-c1" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Carboidrato:</strong> 1 Pão Francês (Retirar o miolo para reduzir calorias).
+                                            </div>
+                                        </label>
+                                        <label class="check-container" for="seg-c2">
+                                            <input type="checkbox" id="seg-c2" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Proteína:</strong> 2 Ovos mexidos (Feitos na frigideira sem óleo).
+                                            </div>
+                                        </label>
+                                        <label class="check-container" for="seg-c3">
+                                            <input type="checkbox" id="seg-c3" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Bebida:</strong> 1 Xícara de Café Preto ou Suco s/ açúcar.
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="meal-card card">
+                                    <div class="meal-header">
+                                        <span class="material-icons">restaurant</span>
+                                        <h3>Almoço</h3>
+                                        <span class="meal-time">12:30 - 14:00</span>
+                                    </div>
+                                    <div class="food-checklist">
+                                        <label class="check-container" for="seg-a1">
+                                            <input type="checkbox" id="seg-a1" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Base:</strong> 4 Colheres de sopa de Arroz Branco.
+                                            </div>
+                                        </label>
+                                        <label class="check-container" for="seg-a2">
+                                            <input type="checkbox" id="seg-a2" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Leguminosa:</strong> 1 Concha média de Feijão Mulatino.
+                                            </div>
+                                        </label>
+                                        <label class="check-container" for="seg-a3">
+                                            <input type="checkbox" id="seg-a3" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Proteína:</strong> 150g de Frango Assado (Retirar a pele).
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="meal-card card">
+                                    <div class="meal-header">
+                                        <span class="material-icons">apple</span>
+                                        <h3>Lanche da Tarde</h3>
+                                        <span class="meal-time">16:00 - 17:00</span>
+                                    </div>
+                                    <div class="food-checklist">
+                                        <label class="check-container" for="seg-l1">
+                                            <input type="checkbox" id="seg-l1" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Energia:</strong> 1 Banana amassada + 2 Colheres de Aveia em flocos.
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="meal-card card">
+                                    <div class="meal-header">
+                                        <span class="material-icons">dinner_dining</span>
+                                        <h3>Jantar</h3>
+                                        <span class="meal-time">19:30 - 21:00</span>
+                                    </div>
+                                    <div class="food-checklist">
+                                        <label class="check-container" for="seg-j1">
+                                            <input type="checkbox" id="seg-j1" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Sanduíche:</strong> 1 Pão Francês (sem miolo) com 3 colheres de Frango Desfiado.
+                                            </div>
+                                        </label>
+                                        <label class="check-container" for="seg-j2">
+                                            <input type="checkbox" id="seg-j2" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Bebida:</strong> 1 Copo de Suco ou Água.
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="day-ter" class="day-panel" style="display: none;">
+                            <div class="meal-timeline">
+                                <div class="meal-card card">
+                                    <div class="meal-header">
+                                        <span class="material-icons">coffee</span>
+                                        <h3>Café da Manhã</h3>
+                                        <span class="meal-time">07:00 - 09:00</span>
+                                    </div>
+                                    <div class="food-checklist">
+                                        <label class="check-container" for="ter-c1">
+                                            <input type="checkbox" id="ter-c1" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Prato:</strong> 2 Ovos cozidos fatiados + 1 Pão Francês.
+                                            </div>
+                                        </label>
+                                        <label class="check-container" for="ter-c2">
+                                            <input type="checkbox" id="ter-c2" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Bebida:</strong> 1 Copo de água com limão espremido.
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="meal-card card">
+                                    <div class="meal-header">
+                                        <span class="material-icons">restaurant</span>
+                                        <h3>Almoço</h3>
+                                        <span class="meal-time">12:30 - 14:00</span>
+                                    </div>
+                                    <div class="food-checklist">
+                                        <label class="check-container" for="ter-a1">
+                                            <input type="checkbox" id="ter-a1" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Carboidrato:</strong> 1 Pegador médio de Macarrão (sem arroz hoje).
+                                            </div>
+                                        </label>
+                                        <label class="check-container" for="ter-a2">
+                                            <input type="checkbox" id="ter-a2" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Leguminosa:</strong> 1 Concha de Feijão Mulatino.
+                                            </div>
+                                        </label>
+                                        <label class="check-container" for="ter-a3">
+                                            <input type="checkbox" id="ter-a3" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Proteína Forte:</strong> 150g de Bode Guisado (Focar na carne, não no caldo).
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div class="meal-card card">
+                                    <div class="meal-header">
+                                        <span class="material-icons">apple</span>
+                                        <h3>Lanche da Tarde</h3>
+                                        <span class="meal-time">16:00 - 17:00</span>
+                                    </div>
+                                    <div class="food-checklist">
+                                        <label class="check-container" for="ter-l1">
+                                            <input type="checkbox" id="ter-l1" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Leve:</strong> 1 Iogurte Natural desnatado + 1 Maçã.
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="meal-card card">
+                                    <div class="meal-header">
+                                        <span class="material-icons">dinner_dining</span>
+                                        <h3>Jantar</h3>
+                                        <span class="meal-time">19:30 - 21:00</span>
+                                    </div>
+                                    <div class="food-checklist">
+                                        <label class="check-container" for="ter-j1">
+                                            <input type="checkbox" id="ter-j1" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Proteína Pura:</strong> Omelete de 3 ovos com cebola, tomate e orégano.
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="day-qua" class="day-panel" style="display: none;">
+                            <div class="meal-timeline">
+                                <div class="meal-card card">
+                                    <div class="meal-header">
+                                        <span class="material-icons">coffee</span>
+                                        <h3>Café da Manhã</h3>
+                                        <span class="meal-time">07:00 - 09:00</span>
+                                    </div>
+                                    <div class="food-checklist">
+                                        <label class="check-container" for="qua-c1">
+                                            <input type="checkbox" id="qua-c1" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Clássico:</strong> 1 Pão Francês com 2 ovos mexidos.
+                                            </div>
+                                        </label>
+                                        <label class="check-container" for="qua-c2">
+                                            <input type="checkbox" id="qua-c2" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Bebida:</strong> Café preto sem açúcar.
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="meal-card card">
+                                    <div class="meal-header">
+                                        <span class="material-icons">restaurant</span>
+                                        <h3>Almoço</h3>
+                                        <span class="meal-time">12:30 - 14:00</span>
+                                    </div>
+                                    <div class="food-checklist">
+                                        <label class="check-container" for="qua-a1">
+                                            <input type="checkbox" id="qua-a1" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Base:</strong> 4 colheres de Arroz.
+                                            </div>
+                                        </label>
+                                        <label class="check-container" for="qua-a2">
+                                            <input type="checkbox" id="qua-a2" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Leguminosa:</strong> 1 concha de Feijão Mulatino.
+                                            </div>
+                                        </label>
+                                        <label class="check-container" for="qua-a3">
+                                            <input type="checkbox" id="qua-a3" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Proteína:</strong> 150g Galinha Guisada (peito/coxa - evitar o caldo).
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="meal-card card">
+                                    <div class="meal-header">
+                                        <span class="material-icons">apple</span>
+                                        <h3>Lanche da Tarde</h3>
+                                        <span class="meal-time">16:00 - 17:00</span>
+                                    </div>
+                                    <div class="food-checklist">
+                                        <label class="check-container" for="qua-l1">
+                                            <input type="checkbox" id="qua-l1" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Vitamina:</strong> 1 copo de leite desnatado batido com mamão ou maçã.
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="meal-card card">
+                                    <div class="meal-header">
+                                        <span class="material-icons">dinner_dining</span>
+                                        <h3>Jantar</h3>
+                                        <span class="meal-time">19:30 - 21:00</span>
+                                    </div>
+                                    <div class="food-checklist">
+                                        <label class="check-container" for="qua-j1">
+                                            <input type="checkbox" id="qua-j1" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Buraco Quente:</strong> 1 Pão francês com 3 colheres de carne moída magra.
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="day-qui" class="day-panel" style="display: none;">
+                            <div class="meal-timeline">
+                                <div class="meal-card card">
+                                    <div class="meal-header">
+                                        <span class="material-icons">coffee</span>
+                                        <h3>Café da Manhã</h3>
+                                        <span class="meal-time">07:00 - 09:00</span>
+                                    </div>
+                                    <div class="food-checklist">
+                                        <label class="check-container" for="qui-c1">
+                                            <input type="checkbox" id="qui-c1" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Variação:</strong> 2 fatias de pão de forma integral com 2 ovos.
+                                            </div>
+                                        </label>
+                                        <label class="check-container" for="qui-c2">
+                                            <input type="checkbox" id="qui-c2" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Bebida:</strong> Chá ou Suco de limão sem açúcar.
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="meal-card card">
+                                    <div class="meal-header">
+                                        <span class="material-icons">restaurant</span>
+                                        <h3>Almoço</h3>
+                                        <span class="meal-time">12:30 - 14:00</span>
+                                    </div>
+                                    <div class="food-checklist">
+                                        <label class="check-container" for="qui-a1">
+                                            <input type="checkbox" id="qui-a1" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Mistura Regional:</strong> Feijão Mulatino (1 concha) com Farofa (2 colheres).
+                                            </div>
+                                        </label>
+                                        <label class="check-container" for="qui-a2">
+                                            <input type="checkbox" id="qui-a2" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Proteína:</strong> 150g de Frango Assado (cortes magros).
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="meal-card card">
+                                    <div class="meal-header">
+                                        <span class="material-icons">apple</span>
+                                        <h3>Lanche da Tarde</h3>
+                                        <span class="meal-time">16:00 - 17:00</span>
+                                    </div>
+                                    <div class="food-checklist">
+                                        <label class="check-container" for="qui-l1">
+                                            <input type="checkbox" id="qui-l1" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Prático:</strong> 1 fatia generosa de Mamão ou 1 Maçã.
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="meal-card card">
+                                    <div class="meal-header">
+                                        <span class="material-icons">dinner_dining</span>
+                                        <h3>Jantar</h3>
+                                        <span class="meal-time">19:30 - 21:00</span>
+                                    </div>
+                                    <div class="food-checklist">
+                                        <label class="check-container" for="qui-j1">
+                                            <input type="checkbox" id="qui-j1" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Principal:</strong> Omelete ou Pão com Ovo clássico.
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="day-sex" class="day-panel" style="display: none;">
+                            <div class="meal-timeline">
+                                <div class="meal-card card">
+                                    <div class="meal-header">
+                                        <span class="material-icons">coffee</span>
+                                        <h3>Café da Manhã</h3>
+                                        <span class="meal-time">07:00 - 09:00</span>
+                                    </div>
+                                    <div class="food-checklist">
+                                        <label class="check-container" for="sex-c1">
+                                            <input type="checkbox" id="sex-c1" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Clássico:</strong> 1 Pão Francês com 2 ovos fritos sem óleo.
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="meal-card card">
+                                    <div class="meal-header">
+                                        <span class="material-icons">restaurant</span>
+                                        <h3>Almoço</h3>
+                                        <span class="meal-time">12:30 - 14:00</span>
+                                    </div>
+                                    <div class="food-checklist">
+                                        <label class="check-container" for="sex-a1">
+                                            <input type="checkbox" id="sex-a1" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Base Saudável:</strong> 4 colheres de Arroz + 1 concha de Feijão Mulatino.
+                                            </div>
+                                        </label>
+                                        <label class="check-container" for="sex-a2">
+                                            <input type="checkbox" id="sex-a2" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Proteína:</strong> Bode Guisado (150g).
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="meal-card card">
+                                    <div class="meal-header">
+                                        <span class="material-icons">apple</span>
+                                        <h3>Lanche da Tarde</h3>
+                                        <span class="meal-time">16:00 - 17:00</span>
+                                    </div>
+                                    <div class="food-checklist">
+                                        <label class="check-container" for="sex-l1">
+                                            <input type="checkbox" id="sex-l1" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Snack:</strong> Iogurte Natural com Aveia.
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="meal-card card">
+                                    <div class="meal-header">
+                                        <span class="material-icons">dinner_dining</span>
+                                        <h3>Jantar (Sextou Inteligente)</h3>
+                                        <span class="meal-time">19:30 - 21:00</span>
+                                    </div>
+                                    <div class="food-checklist">
+                                        <label class="check-container" for="sex-j1">
+                                            <input type="checkbox" id="sex-j1" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Hambúrguer Caseiro:</strong> Pão de hambúrguer, disco de carne moída pura feita na chapa, alface, tomate. (Sem batata frita e sem refri açucarado).
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="day-sab" class="day-panel" style="display: none;">
+                            <div class="meal-timeline">
+                                <div class="meal-card card">
+                                    <div class="meal-header">
+                                        <span class="material-icons">coffee</span>
+                                        <h3>Café da Manhã Livre (Mas Saudável)</h3>
+                                        <span class="meal-time">Manhã</span>
+                                    </div>
+                                    <div class="food-checklist">
+                                        <label class="check-container" for="sab-c1">
+                                            <input type="checkbox" id="sab-c1" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Proteína sempre:</strong> Mantenha os ovos na primeira refeição para garantir saciedade o dia todo.
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="meal-card card">
+                                    <div class="meal-header">
+                                        <span class="material-icons">restaurant</span>
+                                        <h3>Almoço em Família</h3>
+                                        <span class="meal-time">Tarde</span>
+                                    </div>
+                                    <div class="food-checklist">
+                                        <label class="check-container" for="sab-a1">
+                                            <input type="checkbox" id="sab-a1" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Estratégia:</strong> Coma o Frango Assado ou a Galinha Guisada, mas encha metade do prato com salada antes de colocar a farofa.
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="meal-card card">
+                                    <div class="meal-header">
+                                        <span class="material-icons">dinner_dining</span>
+                                        <h3>Jantar</h3>
+                                        <span class="meal-time">Noite</span>
+                                    </div>
+                                    <div class="food-checklist">
+                                        <label class="check-container" for="sab-j1">
+                                            <input type="checkbox" id="sab-j1" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Refeição Livre?</strong> Se for sair para comer, coma com moderação e beba MUITA água.
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="day-dom" class="day-panel" style="display: none;">
+                            <div class="meal-timeline">
+                                <div class="meal-card card">
+                                    <div class="meal-header">
+                                        <span class="material-icons">coffee</span>
+                                        <h3>Domingo de Organização</h3>
+                                        <span class="meal-time">Dia Todo</span>
+                                    </div>
+                                    <div class="food-checklist">
+                                        <label class="check-container" for="dom-c1">
+                                            <input type="checkbox" id="dom-c1" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Café:</strong> Omelete de 3 ovos.
+                                            </div>
+                                        </label>
+                                        <label class="check-container" for="dom-a1">
+                                            <input type="checkbox" id="dom-a1" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Almoço:</strong> Churrasco? Foque nas carnes magras (frango, alcatra) e evite linguiça e pão de alho em excesso.
+                                            </div>
+                                        </label>
+                                        <label class="check-container" for="dom-prep">
+                                            <input type="checkbox" id="dom-prep" class="meal-checkbox" onchange="calcProgress()">
+                                            <span class="custom-box"></span>
+                                            <div class="todo-text">
+                                                <strong>Prep (MUITO IMPORTANTE):</strong> Cozinhar o feijão mulatino da semana, assar o frango e deixar desfiado em potes na geladeira para salvar o jantar de segunda!
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <section id="view-water" class="app-view">
+                    <div class="panel text-center">
+                        <h2 class="panel-title">Controle de Água Diário 💧</h2>
+                        <p class="panel-desc">
+                            Seu corpo tem 1.95m e 108kg. Você precisa de muita água para o metabolismo trabalhar e desinchar. Meta Mínima: <strong>14 copos (3.5L)</strong>.
+                        </p>
+                        
+                        <div class="water-glass-grid">
+                            <button class="glass-btn" onclick="this.classList.toggle('filled')"><svg class="icon"><use xlink:href="#icon-water"></use></svg></button>
+                            <button class="glass-btn" onclick="this.classList.toggle('filled')"><svg class="icon"><use xlink:href="#icon-water"></use></svg></button>
+                            <button class="glass-btn" onclick="this.classList.toggle('filled')"><svg class="icon"><use xlink:href="#icon-water"></use></svg></button>
+                            <button class="glass-btn" onclick="this.classList.toggle('filled')"><svg class="icon"><use xlink:href="#icon-water"></use></svg></button>
+                            <button class="glass-btn" onclick="this.classList.toggle('filled')"><svg class="icon"><use xlink:href="#icon-water"></use></svg></button>
+                            <button class="glass-btn" onclick="this.classList.toggle('filled')"><svg class="icon"><use xlink:href="#icon-water"></use></svg></button>
+                            <button class="glass-btn" onclick="this.classList.toggle('filled')"><svg class="icon"><use xlink:href="#icon-water"></use></svg></button>
+                            <button class="glass-btn" onclick="this.classList.toggle('filled')"><svg class="icon"><use xlink:href="#icon-water"></use></svg></button>
+                            <button class="glass-btn" onclick="this.classList.toggle('filled')"><svg class="icon"><use xlink:href="#icon-water"></use></svg></button>
+                            <button class="glass-btn" onclick="this.classList.toggle('filled')"><svg class="icon"><use xlink:href="#icon-water"></use></svg></button>
+                            <button class="glass-btn" onclick="this.classList.toggle('filled')"><svg class="icon"><use xlink:href="#icon-water"></use></svg></button>
+                            <button class="glass-btn" onclick="this.classList.toggle('filled')"><svg class="icon"><use xlink:href="#icon-water"></use></svg></button>
+                            <button class="glass-btn" onclick="this.classList.toggle('filled')"><svg class="icon"><use xlink:href="#icon-water"></use></svg></button>
+                            <button class="glass-btn" onclick="this.classList.toggle('filled')"><svg class="icon"><use xlink:href="#icon-water"></use></svg></button>
+                        </div>
+
+                        <div style="margin-top: 30px;">
+                            <button class="btn-primary" onclick="resetWater()">Zerar Copos Hoje</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="view-grocery" class="app-view">
+                    <div class="grocery-wrapper">
+                        <div class="panel">
+                            <h2 class="panel-title">Lista do Mercado Inteligente 🛒</h2>
+                            <p class="panel-desc">A dieta e o shape são construídos no corredor do supermercado. Compre certo!</p>
+                            
+                            <div class="grocery-list">
+                                <div class="grocery-category">
+                                    <h3 class="category-title">Proteínas Essenciais</h3>
+                                    <label class="todo-item"><input type="checkbox"><span class="custom-box"></span><div class="todo-text">Ovos (Comprar cartela grande)</div></label>
+                                    <label class="todo-item"><input type="checkbox"><span class="custom-box"></span><div class="todo-text">Peito de Frango (Para assar/desfiar)</div></label>
+                                    <label class="todo-item"><input type="checkbox"><span class="custom-box"></span><div class="todo-text">Carne magra para Bode Guisado</div></label>
+                                    <label class="todo-item"><input type="checkbox"><span class="custom-box"></span><div class="todo-text">Carne Moída (Patinho - para o hambúrguer de sexta)</div></label>
+                                    <label class="todo-item"><input type="checkbox"><span class="custom-box"></span><div class="todo-text">Galinha em pedaços magros</div></label>
+                                </div>
+
+                                <div class="grocery-category">
+                                    <h3 class="category-title">Carboidratos Inteligentes</h3>
+                                    <label class="todo-item"><input type="checkbox"><span class="custom-box"></span><div class="todo-text">Feijão Mulatino</div></label>
+                                    <label class="todo-item"><input type="checkbox"><span class="custom-box"></span><div class="todo-text">Arroz Branco / Macarrão (Usar com moderação)</div></label>
+                                    <label class="todo-item"><input type="checkbox"><span class="custom-box"></span><div class="todo-text">Aveia em Flocos Naturais</div></label>
+                                    <label class="todo-item"><input type="checkbox"><span class="custom-box"></span><div class="todo-text">Pão Francês Fresco</div></label>
+                                </div>
+
+                                <div class="grocery-category">
+                                    <h3 class="category-title">Zona de Risco (Evitar comprar!)</h3>
+                                    <label class="todo-item text-danger"><input type="checkbox" disabled><span class="custom-box"></span><div class="todo-text" style="text-decoration: line-through;">Salsicha de pacote</div></label>
+                                    <label class="todo-item text-danger"><input type="checkbox" disabled><span class="custom-box"></span><div class="todo-text" style="text-decoration: line-through;">Hambúrguer congelado de caixinha</div></label>
+                                    <label class="todo-item text-danger"><input type="checkbox" disabled><span class="custom-box"></span><div class="todo-text" style="text-decoration: line-through;">Sucos de caixinha cheios de açúcar</div></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="view-weight" class="app-view">
+                    <div class="panel text-center">
+                        <h2 class="panel-title">Evolução do Shape 📉</h2>
+                        <p class="panel-desc">A consistência gera resultados. Não desista nas primeiras semanas.</p>
+                        
+                        <div class="weight-input-group">
+                            <input type="number" id="weight-input" class="form-input" placeholder="Ex: 107.5" step="0.1">
+                            <button class="btn-primary" onclick="addWeight()">Salvar Peso</button>
+                        </div>
+
+                        <div class="weight-history-table">
+                            <table aria-label="Histórico de Pesagens">
+                                <thead>
+                                    <tr>
+                                        <th>Data</th>
+                                        <th>Peso Registrado</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="weight-tbody">
+                                    <tr>
+                                        <td>Início</td>
+                                        <td><strong>108.0 kg</strong></td>
+                                        <td>Ponto de Partida</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="settings-modal" aria-hidden="true">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+            <div class="modal-header">
+                <h3 id="settings-title">Configurações do Sistema</h3>
+                <button 
+                    class="btn-close-modal" 
+                    onclick="closeModal('settings-modal')" 
+                    aria-label="Fechar configurações"
+                >
+                    <svg class="icon"><use xlink:href="#icon-close"></use></svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="conf-peso">Peso Atual (kg)</label>
+                    <input type="number" id="conf-peso" class="form-input" value="108">
+                </div>
+                <div class="form-group">
+                    <label for="conf-altura">Altura (cm)</label>
+                    <input type="number" id="conf-altura" class="form-input" value="195">
+                </div>
+                <div class="form-group" style="margin-top: 20px;">
+                    <button class="btn-primary" style="width: 100%;" onclick="closeModal('settings-modal')">
+                        Salvar Configurações
+                    </button>
+                </div>
+                <div class="form-group" style="margin-top: 10px;">
+                    <button class="btn-danger" style="width: 100%;" onclick="clearAllData()">
+                        Apagar Todo o Histórico
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+
+</body>
+</html>
